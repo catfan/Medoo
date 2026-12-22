@@ -1178,15 +1178,19 @@ class Medoo
                     $data = array_values($value);
 
                     if (is_array($data[0])) {
-                        if (isset($value['AND']) || isset($value['OR'])) {
-                            $connector = ' ' . array_keys($value)[0] . ' ';
-                            $value = $data[0];
+
+                        $connectorKey = array_key_first($value);
+
+                        if ($connectorKey === 'AND' || $connectorKey === 'OR') {
+                            $connector = ' ' . $connectorKey . ' ';
                         }
+
+                        $value = $data[0];
                     }
 
                     $likeClauses = [];
 
-                    foreach ($value as $index => $item) {
+                    foreach (array_values($value) as $index => $item) {
                         $likeKey = "{$mapKey}_{$index}_i";
 
                         if (!is_scalar($item) && $item !== null) {
